@@ -214,10 +214,7 @@ stages:
       succeeded(),
       or(
         eq(variables['Build.Reason'], 'Manual'),
-        and(
-          ne(variables['Build.Reason'], 'PullRequest'),
-          not(startsWith(variables['Build.SourceBranch'], 'refs/tags/'))
-        )
+        ne(variables['Build.Reason'], 'PullRequest')
       )
     )
   variables:
