@@ -23,20 +23,23 @@ variable "subnet_id" {
 
 variable "instance_type" {
   type    = string
-  default = "m5.large"
+  default = "t2.micro"
 }
 
 variable "ami_id" {
   type        = string
-  description = "Pinned AMI ID — mandatory in prod."
+  description = "Pinned AMI ID - mandatory in prod. Empty = latest Amazon Linux 2023."
+  default     = ""
 }
 
 variable "instance_profile" {
-  type = string
+  type    = string
+  default = ""
 }
 
 variable "ebs_kms_key_arn" {
-  type = string
+  type    = string
+  default = ""
 }
 
 variable "bucket_suffix" {
@@ -44,9 +47,11 @@ variable "bucket_suffix" {
 }
 
 variable "s3_kms_key_arn" {
-  type = string
+  type    = string
+  default = ""
 }
 
 variable "access_log_bucket" {
-  type = string
+  type    = string
+  default = ""
 }
