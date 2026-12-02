@@ -56,7 +56,7 @@ locals {
 
 resource "aws_security_group" "this" {
   name        = "${local.name_prefix}-ec2-sg"
-  description = "Security group for ${local.name_prefix} EC2 instance — managed by Terraform"
+  description = "Security group for ${local.name_prefix} EC2 instance - managed by Terraform"
   vpc_id      = var.vpc_id
 
   tags = merge(local.common_tags, { Name = "${local.name_prefix}-ec2-sg" })

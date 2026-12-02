@@ -48,7 +48,9 @@ module "s3" {
   encryption_type   = "aws:kms"
   kms_key_id        = var.s3_kms_key_arn
 
-  enable_access_logging = true
+  # Access logging needs a dedicated log-delivery bucket; disabled for this lab.
+  # To enable: create a bucket with log-delivery ACL and pass its name here.
+  enable_access_logging = false
   access_log_bucket     = var.access_log_bucket
 
   lifecycle_rules = [

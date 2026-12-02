@@ -50,7 +50,7 @@ module "s3" {
   encryption_type   = "aws:kms"
   kms_key_id        = var.s3_kms_key_arn
 
-  enable_access_logging = true
+  enable_access_logging = false
   access_log_bucket     = var.access_log_bucket
 
   lifecycle_rules = [
